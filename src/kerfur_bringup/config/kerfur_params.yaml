@@ -82,6 +82,33 @@ neck_tracker:
     speed_mult: 0.6                # neck speed multiplier (unhurried)
     accel_mult: 0.5
 
+waist_posture:
+  ros__parameters:
+    publish_rate_hz: 10.0
+    # --- posture from PAD ---
+    posture_tau_sec: 2.0           # ease time for mood-driven posture; higher = lazier
+    height_per_arousal_mm: 28.0     # arousal +1 -> this far up (negative arousal slumps)
+    low_mode_drop_mm: 8.0          # extra slump in sleepy / sick mode
+    lean_per_dominance_mm: 40.0     # dominance +1 -> this far forward (negative draws back)
+    pitch_per_dominance_deg: 14.0   # ... and nodding in by this much
+    # --- body follows head ---
+    follow_ratio: 0.5              # share of neck yaw the body takes up (negative flips direction)
+    follow_dead_deg: 4.0           # neck yaw below this: body stays put
+    follow_tau_sec: 2.5            # keep several times slower than the neck or the loops fight
+    # --- envelope, relative to the firmware rest pose ---
+    # GUESSES. Measure with waist_demo.py sweep and keep these inside the result.
+    height_min_mm: -16.0
+    height_max_mm: 16.0
+    lean_min_mm: -20.0
+    lean_max_mm: 5.0               # rest pose is already 40 mm forward; little room left
+    pitch_limit_deg: 8.0
+    yaw_limit_deg: 20.0
+    # --- housekeeping ---
+    stale_sec: 3.0                 # input silent this long -> that layer eases to neutral
+    min_delta: 0.1                 # deg or mm; only publish when the pose moved this much
+    speed_mult: 0.3                # waist speed multiplier; it carries the upper body
+    accel_mult: 0.3
+
 # --- future: drives subsystem ---
 # drives:
 #   ros__parameters:

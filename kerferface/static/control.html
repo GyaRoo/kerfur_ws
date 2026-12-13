@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kerfur Control</title>
+<link rel="stylesheet" href="/static/control.css">
+</head>
+<body class="crt">
+
+<header>
+  <h1>Kerfur Control</h1>
+  <span id="status" class="disconnected">disconnected</span>
+</header>
+
+<section>
+  <h2>Expressions</h2>
+  <div id="expressions" class="button-grid">
+    <button data-expr="neutral">1 neutral</button>
+    <button data-expr="smug">2 smug</button>
+    <button data-expr="sultry">3 sultry</button>
+    <button data-expr="ahegao">4 ahegao</button>
+    <button data-expr="angry">5 angry</button>
+    <button data-expr="sleepy">6 sleepy</button>
+    <button data-expr="happy">7 happy</button>
+    <button data-expr="error">8 error</button>
+    <button data-expr="spare">9 spare</button>
+  </div>
+</section>
+
+<section>
+  <h2>Gaze</h2>
+  <p class="hint">Arrow keys to move (Shift = bigger step). Space to center.</p>
+  <div id="gaze-display">
+    <span>x: <code id="gaze-x">0.00</code></span>
+    <span>y: <code id="gaze-y">0.00</code></span>
+  </div>
+</section>
+
+<section>
+  <h2>Log</h2>
+  <div id="log">
+  </div>
+</section>
+
+<script src="/static/control.js"></script>
+</body>
+</html>

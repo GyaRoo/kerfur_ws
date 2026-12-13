@@ -28,6 +28,7 @@ setup(
         'emotion_engine = kerfur_behavior.emotion_engine:main',
         'attention_selector = kerfur_behavior.attention_selector:main',
         'neck_tracker = kerfur_behavior.neck_tracker:main',
+        'waist_posture = kerfur_behavior.waist_posture:main',
         ],
     },
 )
